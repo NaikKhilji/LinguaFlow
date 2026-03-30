@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Favorites{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <div>
+    <h1 class="page-title">⭐ <span class="accent">Favorites</span></h1>
+    <p class="page-subtitle">Translations you've starred for quick access</p>
+  </div>
+</div>
+
+<div id="favAlertBox"></div>
+<div id="favLoading" style="text-align:center;padding:3rem;color:var(--text-faint);">
+  <div class="loader" style="margin:0 auto 1rem;"></div>
+  Loading favorites…
+</div>
+<div id="favList" class="items-list"></div>
+<div id="favPagination" class="pagination"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/favorites.js') }}"></script>
+{% endblock %}

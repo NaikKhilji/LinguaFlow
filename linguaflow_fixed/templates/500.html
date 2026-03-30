@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}" />
+  <title>500 — LinguaFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+</head>
+<body>
+<div class="error-page">
+  <div>
+    <div class="error-code">500</div>
+    <h2 style="font-family:var(--font-display);font-size:1.5rem;margin:.5rem 0;">Something went wrong</h2>
+    <p style="color:var(--text-muted);margin-bottom:2rem;">An unexpected error occurred on the server. Please try again in a moment.</p>
+    <a href="/" class="btn btn-primary btn-lg">Go Home</a>
+  </div>
+</div>
+<script>
+  const saved = localStorage.getItem('theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+</script>
+</body>
+</html>

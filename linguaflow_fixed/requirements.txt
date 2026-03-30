@@ -1,0 +1,31 @@
+# Web framework
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+Werkzeug==3.0.3
+
+# Translation & language detection
+deep-translator==1.11.4
+langdetect==1.0.9
+
+# Text-to-Speech
+gTTS==2.5.1
+
+# Audio processing (requires ffmpeg installed on the system)
+pydub==0.25.1
+# audioop was removed in Python 3.13 - this backport restores it for pydub
+audioop-lts==0.2.2; python_version >= "3.13"
+
+# Speech-to-Text via Groq Whisper API (primary)
+groq==1.1.2
+
+# HTTP client (Google STT fallback + misc)
+requests==2.32.3
+
+# Document text extraction
+pypdf==4.3.1
+PyPDF2==3.0.1
+python-docx==1.1.2
+
+# Config
+python-dotenv==1.0.1

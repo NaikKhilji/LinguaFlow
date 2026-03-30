@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}" />
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}" />
+  <title>Create Account — LinguaFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+</head>
+<body>
+<div class="auth-page">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container" style="position:fixed; top:1rem; right:1rem;">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">
+            <span>{{ message }}</span>
+            <button onclick="this.parentElement.remove()" class="flash-close">×</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="auth-card">
+    <a href="#" class="auth-logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">Lingua<strong>Flow</strong></span>
+    </a>
+
+    <h1 class="auth-title">Create account</h1>
+    <p class="auth-subtitle">Start translating in seconds</p>
+
+    <form method="POST" action="{{ url_for('auth.signup') }}" novalidate id="signupForm">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input
+          type="text" id="username" name="username"
+          class="form-input" autocomplete="username"
+          placeholder="linguamaster"
+          value="{{ username or '' }}"
+          pattern="[a-zA-Z0-9_\-]{3,30}"
+          required autofocus
+        />
+        <div class="field-hint" style="font-size:.75rem;color:var(--text-faint);margin-top:.3rem;">3–30 chars, letters/numbers/underscore/dash</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email</label>
+        <input
+          type="email" id="email" name="email"
+          class="form-input" autocomplete="email"
+          placeholder="you@example.com"
+          value="{{ email or '' }}"
+          required
+        />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <div style="position:relative;">
+            <input
+              type="password" id="password" name="password"
+              class="form-input" autocomplete="new-password"
+              placeholder="Min. 8 characters"
+              minlength="8"
+              required
+            />
+            <button type="button" onclick="togglePw('password', this)" style="position:absolute;right:.75rem;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-faint);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="confirm_password">Confirm</label>
+          <input
+            type="password" id="confirm_password" name="confirm_password"
+            class="form-input" autocomplete="new-password"
+            placeholder="Repeat password"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- Password strength indicator -->
+      <div style="margin-top:-.5rem;margin-bottom:1rem;">
+        <div style="height:4px;background:var(--bg-input);border-radius:2px;overflow:hidden;">
+          <div id="pwStrengthBar" style="height:100%;border-radius:2px;transition:all .3s;width:0%;"></div>
+        </div>
+        <div id="pwStrengthLabel" style="font-size:.72rem;color:var(--text-faint);margin-top:.3rem;"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full btn-lg" id="submitBtn">
+        <span class="btn-text">Create Account</span>
+        <span class="spinner"></span>
+      </button>
+    </form>
+
+    <p style="text-align:center;margin-top:1.5rem;font-size:.875rem;color:var(--text-muted);">
+      Already have an account?
+      <a href="{{ url_for('auth.login') }}" style="color:var(--accent);font-weight:600;text-decoration:none;">Sign in</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  const saved = localStorage.getItem('theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+
+  function togglePw(id) {
+    const inp = document.getElementById(id);
+    inp.type = inp.type === 'password' ? 'text' : 'password';
+  }
+
+  // Password strength
+  document.getElementById('password').addEventListener('input', function () {
+    const pw = this.value;
+    const bar = document.getElementById('pwStrengthBar');
+    const label = document.getElementById('pwStrengthLabel');
+    let score = 0;
+    if (pw.length >= 8)  score++;
+    if (/[A-Z]/.test(pw)) score++;
+    if (/[0-9]/.test(pw)) score++;
+    if (/[^A-Za-z0-9]/.test(pw)) score++;
+
+    const levels = [
+      { pct: '0%',   color: 'transparent', text: '' },
+      { pct: '25%',  color: 'var(--danger)',  text: 'Weak' },
+      { pct: '50%',  color: 'var(--warning)', text: 'Fair' },
+      { pct: '75%',  color: 'var(--info)',    text: 'Good' },
+      { pct: '100%', color: 'var(--success)', text: 'Strong' },
+    ];
+    bar.style.width = levels[score].pct;
+    bar.style.background = levels[score].color;
+    label.textContent = levels[score].text;
+    label.style.color = levels[score].color;
+  });
+
+  // Client-side confirm check
+  document.getElementById('signupForm').addEventListener('submit', function (e) {
+    const pw = document.getElementById('password').value;
+    const conf = document.getElementById('confirm_password').value;
+    if (pw !== conf) {
+      e.preventDefault();
+      alert('Passwords do not match.');
+      return;
+    }
+    const btn = document.getElementById('submitBtn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+  });
+</script>
+</body>
+</html>
